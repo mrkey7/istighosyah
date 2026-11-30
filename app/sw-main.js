@@ -1,10 +1,11 @@
 // Update marker: recover missing cache entries from network
-const CACHE_NAME = 'istighosah-static-v24';
+const CACHE_NAME = 'istighosah-static-v25';
 const CACHE_PREFIX = 'istighosah-static-';
 const META_CACHE = 'istighosah-cache-meta-v1';
 const ACTIVE_CACHE_KEY = new URL('__istighosah_cache__/active', self.registration?.scope || self.location.href).href;
 
 const PATH_CONFIG_URL = new URL('app/path.json', self.registration.scope).href;
+const PRECACHE_MANIFEST_URL = new URL('app/precache-manifest.json', self.registration.scope).href;
 let pathConfig;
 
 
