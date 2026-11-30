@@ -130,15 +130,14 @@ self.addEventListener('install', event => {
     const previousName = await getActiveCacheName();
     const keys = await caches.keys();
 
-    // Bawa cache aktif ke versi baru. File yang sudah ada tidak perlu
-    // diunduh ulang; Reload Data nanti memeriksa perubahan melalui GitHub.
+    // Migrasikan seluruh isi cache aktif ke cache versi worker ini.
+    // Cache aktif bisa berupa cache staging hasil Reload Data; karena itu
+    // isinya harus menimpa salinan lama, bukan hanya mengisi file yang hilang.
     if (previousName !== CACHE_NAME && keys.includes(previousName)) {
       const previous = await caches.open(previousName);
       for (const request of await previous.keys()) {
         const response = await previous.match(request);
-        if (response && !(await cache.match(request))) {
-          await cache.put(request, response);
-        }
+        if (response) await cache.put(request, response);
       }
     }
 
@@ -162,10 +161,17 @@ self.addEventListener('install', event => {
 
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
+    // Install sudah memigrasikan cache aktif ke CACHE_NAME jika diperlukan.
+    // Karena itu CACHE_NAME menjadi sumber aktif untuk versi worker ini.
+    const keysBeforeCleanup = await caches.keys();
+    if (!keysBeforeCleanup.includes(CACHE_NAME)) {
+      throw new Error(`Cache versi worker tidak ditemukan: ${CACHE_NAME}`);
+    }
     await setActiveCacheName(CACHE_NAME);
     await self.clients.claim();
 
-    // Cache lama baru dibersihkan setelah cache versi baru berhasil diinstal.
+    // Hapus cache lama hanya setelah pointer aktif berhasil diarahkan ke
+    // cache versi worker yang sudah diverifikasi saat proses install.
     const keys = await caches.keys();
     await Promise.all(keys
       .filter(key => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME)

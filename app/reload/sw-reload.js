@@ -149,7 +149,20 @@ self.addEventListener('message', event => {
         if (!(await staging.match(url))) throw new Error(`Verifikasi cache gagal: ${file.path}`);
       }
 
+      // Alihkan pointer cache aktif, lalu verifikasi kembali melalui jalur
+      // pembacaan yang sama dengan fetch handler.
       await setActiveCacheName(stagingName);
+      const confirmedName = await getActiveCacheName();
+      if (confirmedName !== stagingName) {
+        throw new Error('Cache aktif tidak berpindah ke hasil Reload Data.');
+      }
+      const confirmedCache = await caches.open(confirmedName);
+      for (const file of files) {
+        const url = new URL(file.path, self.registration.scope).href;
+        if (!(await confirmedCache.match(url))) {
+          throw new Error(`Verifikasi cache aktif gagal: ${file.path}`);
+        }
+      }
       activated = true;
 
       try {
