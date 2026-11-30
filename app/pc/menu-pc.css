@@ -1,0 +1,1178 @@
+ .menu {
+  position: fixed;
+  z-index: 1000;
+  top: 0;
+  left: 0;
+}
+
+.menu-trigger {
+  position: relative;
+  z-index: 1002;
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  padding: 0 0 5px;
+  border: 1px solid #777777;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #222222;
+  font: 700 27px/1 Arial, sans-serif;
+  cursor: pointer;
+}
+
+.menu-panel {
+  position: absolute;
+  z-index: 1003;
+  top: 0;
+  left: 0;
+  min-width: 260px;
+  max-width: min(340px, calc(100vw - 24px));
+  max-height: calc(100dvh - 64px);
+  overflow-y: auto;
+  padding: 5px 0;
+  border: 1px solid #cccccc;
+  border-radius: 5px;
+  background: #ffffff;
+  box-shadow: 0 3px 12px #00000026;
+}
+
+.menu-panel[hidden] { display: none; }
+
+@media (max-width: 700px) {
+  .menu { top: 8px; right: 8px; }
+}
+
+
+
+.menu-trigger { border-color: var(--menu-border); background: var(--menu-bg); color: var(--menu-fg); }
+.menu-panel { border-color: var(--menu-border); background: var(--menu-bg); color: var(--menu-fg); }
+
+
+
+/* PC: menu dua kolom, submenu Font/Tema terbuka saat hover. */
+
+  .menu-panel {
+    width: max-content;
+    min-width: 0;
+    max-width: min(560px, calc(100vw - 24px));
+    overflow: visible;
+    padding: 5px 0;
+  }
+  .settings-toggle, .settings-control, .settings-action, .settings-choice {
+    position: relative;
+  }
+  .settings-toggle, .settings-action__button, .settings-choice__trigger {
+    white-space: nowrap;
+  }
+  .settings-toggle, .settings-action { width: max-content; min-width: 100%; }
+  .settings-control { width: 100%; min-width: 220px; padding: 8px 12px; }
+  .settings-control__heading label { display: none; }
+  .settings-control__heading { margin: 0 0 3px; min-height: 0; }
+  .settings-control output { margin-left: auto; font-size: 12px; }
+  .settings-control input[type="range"] { width: 100%; min-width: 210px; }
+  .settings-toggle[data-tooltip], .settings-control[data-tooltip], .settings-action[data-tooltip], .settings-choice[data-tooltip] {
+    position: relative;
+  }
+  .settings-toggle[data-tooltip]::after, .settings-control[data-tooltip]::after,
+  .settings-action[data-tooltip]::after, .settings-choice[data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    z-index: 30;
+    left: calc(100% + 9px);
+    top: 50%;
+    transform: translateY(-50%);
+    width: max-content;
+    max-width: 270px;
+    padding: 7px 9px;
+    border: 1px solid var(--menu-border);
+    border-radius: 4px;
+    background: var(--menu-bg);
+    color: var(--menu-fg);
+    box-shadow: 0 3px 10px #0003;
+    font: 12px/1.4 Arial, sans-serif;
+    white-space: normal;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+  }
+  .settings-toggle[data-tooltip]:hover::after, .settings-control[data-tooltip]:hover::after,
+  .settings-action[data-tooltip]:hover::after, .settings-choice[data-tooltip]:hover::after {
+    opacity: 1; visibility: visible;
+  }
+  .settings-choice--cascade { width: 100%; min-width: 0; padding: 0; }
+  .settings-choice__label, .settings-choice--cascade > .settings-select { display: none; }
+  .settings-choice__trigger {
+    display: block;
+    width: 100%;
+    min-height: 38px;
+    padding: 0 14px;
+    border: 0;
+    background: transparent;
+    color: var(--menu-fg);
+    text-align: left;
+    font: 14px Arial, sans-serif;
+    cursor: default;
+  }
+  .settings-choice__trigger:hover, .settings-choice--cascade:focus-within > .settings-choice__trigger {
+    background: color-mix(in srgb, var(--control-accent) 18%, var(--menu-bg));
+  }
+  .settings-choice__submenu {
+    display: none;
+    position: absolute;
+    z-index: 40;
+    top: -1px;
+    left: 100%;
+    min-width: 190px;
+    width: max-content;
+    max-width: 300px;
+    padding: 4px 0;
+    border: 1px solid var(--menu-border);
+    border-radius: 4px;
+    background: var(--menu-bg);
+    box-shadow: 0 3px 12px #0003;
+  }
+  .settings-choice--cascade:hover,
+  .settings-choice--cascade:focus-within,
+  .settings-choice--cascade.is-expanded { z-index: 45; }
+  .settings-choice--cascade:hover > .settings-choice__submenu,
+  .settings-choice--cascade:focus-within > .settings-choice__submenu,
+  .settings-choice--cascade.is-expanded > .settings-choice__submenu { display: block; }
+  .settings-choice__item {
+    display: block;
+    width: 100%;
+    min-height: 32px;
+    padding: 5px 12px;
+    border: 0;
+    background: transparent;
+    color: var(--menu-fg);
+    text-align: left;
+    font: 13px Arial, sans-serif;
+    white-space: nowrap;
+    cursor: default;
+  }
+  .settings-choice__item:hover, .settings-choice__item[aria-checked="true"] {
+    background: color-mix(in srgb, var(--control-accent) 22%, var(--menu-bg));
+  }
+
+
+
+/* PC: seluruh item menu tampil sebagai balok tanpa garis pemisah. */
+
+  .menu-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 3px;
+    width: max-content;
+    min-width: 0;
+    padding: 7px;
+    border: 0;
+    border-radius: 0;
+    box-shadow: 0 4px 14px #0003;
+  }
+
+  .settings-toggle,
+  .settings-control,
+  .settings-action,
+  .settings-choice--cascade {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--menu-fg);
+  }
+
+  .settings-toggle {
+    display: flex;
+    min-height: 38px;
+    align-items: center;
+    padding: 0 12px;
+    font: 14px Arial, sans-serif;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color .12s ease, color .12s ease;
+  }
+  .settings-toggle input { display: none; }
+  .settings-toggle:hover,
+  .settings-toggle:focus-within {
+    background: color-mix(in srgb, var(--control-accent) 17%, var(--menu-bg));
+  }
+  .settings-toggle:has(input:checked) {
+    background: color-mix(in srgb, var(--control-accent) 30%, var(--menu-bg));
+    color: var(--menu-fg);
+  }
+
+  .settings-choice--cascade {
+    min-height: 38px;
+  }
+  .settings-choice__trigger {
+    min-height: 38px;
+    padding: 0 12px;
+    border-radius: 4px;
+    text-align: left;
+  }
+  .settings-choice--cascade:hover > .settings-choice__trigger,
+  .settings-choice--cascade:focus-within > .settings-choice__trigger {
+    background: color-mix(in srgb, var(--control-accent) 17%, var(--menu-bg));
+  }
+
+  /* Slider menjadi balok kontrol; nama dan nilai muncul sebagai tooltip. */
+  .settings-control {
+    position: relative;
+    display: flex;
+    min-height: 38px;
+    align-items: center;
+    padding: 0 12px;
+    cursor: default;
+  }
+  .settings-control__heading {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    pointer-events: none;
+  }
+  .settings-control__heading label { display: none; }
+  .settings-control output {
+    position: absolute;
+    right: 10px;
+    top: -27px;
+    z-index: 50;
+    display: none;
+    min-width: 0;
+    padding: 4px 7px;
+    border: 1px solid var(--menu-border);
+    border-radius: 4px;
+    background: var(--menu-bg);
+    color: var(--menu-fg);
+    font: 12px Arial, sans-serif;
+    box-shadow: 0 2px 7px #0002;
+  }
+  .settings-control:hover,
+  .settings-control:focus-within {
+    background: color-mix(in srgb, var(--control-accent) 17%, var(--menu-bg));
+  }
+  .settings-control:hover output,
+  .settings-control:focus-within output { display: block; }
+  .settings-control input[type="range"] {
+    width: 100%;
+    min-width: 0;
+    height: 22px;
+    margin: 0;
+    cursor: ew-resize;
+  }
+
+  .settings-action {
+    min-height: 38px;
+  }
+  .settings-action__button {
+    display: block;
+    width: 100%;
+    min-height: 38px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--menu-fg);
+    text-align: left;
+    font: 14px Arial, sans-serif;
+  }
+  .settings-action__button:hover,
+  .settings-action__button:focus-visible {
+    background: color-mix(in srgb, var(--control-accent) 17%, var(--menu-bg));
+    outline: none;
+  }
+
+
+
+
+/* PC: balok menu menyatu, garis bantu samar, kontrol rata kanan. */
+
+  .menu-panel {
+    width: 238px;
+    min-width: 238px;
+    gap: 0;
+    padding: 5px;
+    border: 1px solid color-mix(in srgb, var(--menu-border) 55%, transparent);
+    border-radius: 5px;
+    background: var(--menu-bg);
+    box-shadow: 0 4px 14px #0003;
+  }
+
+  /* Baris memakai warna dasar yang sama; garis hanya sebagai panduan halus. */
+  .settings-toggle,
+  .settings-control,
+  .settings-action,
+  .settings-choice--cascade {
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--menu-border) 28%, transparent);
+    border-radius: 0;
+    background: transparent;
+    color: var(--menu-fg);
+  }
+  .settings-toggle:last-child,
+  .settings-control:last-child,
+  .settings-action:last-child,
+  .settings-choice--cascade:last-child {
+    border-bottom-color: transparent;
+  }
+
+  .settings-toggle {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 38px;
+    padding: 0 10px 0 12px;
+    background: transparent;
+  }
+  /* Tampilkan checkbox di sisi kanan, bukan di sisi kiri. */
+  .settings-toggle input {
+    display: block;
+    order: 2;
+    flex: 0 0 auto;
+    width: 16px;
+    height: 16px;
+    margin: 0 0 0 12px;
+    accent-color: var(--control-accent);
+  }
+  .settings-toggle:hover,
+  .settings-toggle:focus-within {
+    background: color-mix(in srgb, var(--control-accent) 22%, var(--menu-bg));
+  }
+  .settings-toggle:has(input:checked) {
+    background: var(--menu-bg);
+    color: var(--menu-fg);
+  }
+  .settings-toggle:has(input:checked):hover {
+    background: color-mix(in srgb, var(--control-accent) 22%, var(--menu-bg));
+  }
+
+  /* Font/Tema: panah submenu rata kanan seperti checkbox. */
+  .settings-choice--cascade {
+    min-height: 38px;
+  }
+  .settings-choice__trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 38px;
+    padding: 0 10px 0 12px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--menu-fg);
+    text-align: left;
+  }
+  .settings-choice--cascade:hover > .settings-choice__trigger,
+  .settings-choice--cascade:focus-within > .settings-choice__trigger {
+    background: color-mix(in srgb, var(--control-accent) 22%, var(--menu-bg));
+  }
+
+  /* Slider: seluruh balok menjadi area kontrol; popup nama/nilai dipertahankan. */
+  .settings-control {
+    display: flex;
+    position: relative;
+    align-items: center;
+    min-height: 42px;
+    padding: 0 12px;
+    background: transparent;
+    cursor: ew-resize;
+  }
+  .settings-control__heading {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    pointer-events: none;
+  }
+  .settings-control__heading label { display: none; }
+  .settings-control input[type="range"] {
+    appearance: none;
+    -webkit-appearance: none;
+    display: block;
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    min-width: 0;
+    height: 42px;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    cursor: ew-resize;
+  }
+  .settings-control input[type="range"]::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--menu-fg) 28%, var(--menu-bg));
+  }
+  .settings-control input[type="range"]::-moz-range-track {
+    height: 4px;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--menu-fg) 28%, var(--menu-bg));
+  }
+  .settings-control input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    margin-top: -5px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--control-accent);
+  }
+  .settings-control input[type="range"]::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--control-accent);
+  }
+  .settings-control:hover,
+  .settings-control:focus-within {
+    background: color-mix(in srgb, var(--control-accent) 22%, var(--menu-bg));
+  }
+  .settings-control output {
+    top: -23px;
+    right: 8px;
+  }
+
+  .settings-action {
+    min-height: 38px;
+    background: transparent;
+  }
+  .settings-action__button {
+    width: 100%;
+    min-height: 38px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--menu-fg);
+    text-align: left;
+  }
+  .settings-action__button:hover,
+  .settings-action__button:focus-visible {
+    background: color-mix(in srgb, var(--control-accent) 22%, var(--menu-bg));
+    outline: none;
+  }
+
+
+
+/* PC refinement: consistent row geometry and icon alignment. */
+
+  .menu-panel {
+    width: 238px;
+    min-width: 238px;
+    max-width: 238px;
+    gap: 0;
+    padding: 5px;
+    overflow: visible;
+  }
+
+  .settings-toggle,
+  .settings-control,
+  .settings-action,
+  .settings-choice--cascade {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 38px;
+    margin: 0;
+    border: 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--menu-border) 25%, transparent);
+    border-radius: 0;
+    background: transparent;
+  }
+
+  /* Checklist marker right aligned. */
+  .settings-toggle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10px 0 12px;
+  }
+  .settings-toggle input {
+    order: 2;
+    width: 15px;
+    height: 15px;
+    margin: 0;
+  }
+  .settings-toggle:has(input:checked) {
+    background: transparent;
+  }
+  .settings-toggle:hover,
+  .settings-toggle:focus-within {
+    background: color-mix(in srgb, var(--control-accent) 22%, var(--menu-bg));
+  }
+
+  /* Font/Tema arrow uses the same visual scale as the checkbox. */
+  .settings-choice--cascade {
+    position: relative;
+    min-height: 38px;
+  }
+  .settings-choice__trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 38px;
+    padding: 0 10px 0 12px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--menu-fg);
+    text-align: left;
+  }
+  .settings-choice__trigger::after {
+    content: "›";
+    display: inline-flex;
+    width: 15px;
+    height: 15px;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    font: 15px/15px Arial, sans-serif;
+    opacity: .8;
+  }
+  .settings-choice--cascade:hover > .settings-choice__trigger,
+  .settings-choice--cascade:focus-within > .settings-choice__trigger {
+    background: color-mix(in srgb, var(--control-accent) 22%, var(--menu-bg));
+  }
+
+  /* Selected submenu item receives a check mark on the right. */
+  .settings-choice__item {
+    position: relative;
+    padding-right: 32px;
+    text-align: left;
+  }
+  .settings-choice__item[aria-checked="true"]::after {
+    content: "✓";
+    position: absolute;
+    right: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    font: 13px/1 Arial, sans-serif;
+  }
+
+  /* Keep item information tooltip away from the submenu panel. */
+  .settings-choice[data-tooltip]::after {
+    left: auto;
+    right: calc(100% + 9px);
+    top: 50%;
+    transform: translateY(-50%);
+    max-width: 220px;
+    z-index: 100;
+  }
+
+  /* Sliders occupy the whole row; the value replaces a separate icon. */
+  .settings-control {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 0 12px;
+    cursor: ew-resize;
+  }
+  .settings-control input[type="range"] {
+    width: 100%;
+    height: 42px;
+    margin: 0;
+    padding: 0;
+  }
+  .settings-control input[type="range"]::-webkit-slider-runnable-track {
+    height: 7px;
+    border-radius: 7px;
+  }
+  .settings-control input[type="range"]::-moz-range-track {
+    height: 7px;
+    border-radius: 7px;
+  }
+  .settings-control input[type="range"]::-webkit-slider-thumb {
+    margin-top: -3.5px;
+  }
+  .settings-control output {
+    display: block;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    z-index: 3;
+    padding: 2px 5px;
+    border: 0;
+    background: var(--menu-bg);
+    box-shadow: none;
+    font-weight: 600;
+    pointer-events: none;
+  }
+  .settings-control:hover,
+  .settings-control:focus-within {
+    background: color-mix(in srgb, var(--control-accent) 22%, var(--menu-bg));
+  }
+  .settings-control:hover output,
+  .settings-control:focus-within output {
+    display: block;
+  }
+
+  /* Reset and Reload share the same row style as checklist items. */
+  .settings-action {
+    min-height: 38px;
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--menu-border) 25%, transparent);
+    background: transparent;
+  }
+  .settings-action__button {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 38px;
+    padding: 0 10px 0 12px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--menu-fg);
+    text-align: left;
+    font: 14px Arial, sans-serif;
+  }
+  .settings-action__button:hover,
+  .settings-action__button:focus-visible {
+    background: color-mix(in srgb, var(--control-accent) 22%, var(--menu-bg));
+    outline: none;
+  }
+
+
+
+/* PC final alignment: identical full-width rows and consistent action symbols. */
+
+  .menu-panel.settings-panel--pc {
+    width: 238px !important;
+    min-width: 238px !important;
+    max-width: 238px !important;
+    box-sizing: border-box !important;
+    align-items: stretch !important;
+  }
+
+  .menu-panel.settings-panel--pc > .settings-toggle,
+  .menu-panel.settings-panel--pc > .settings-control,
+  .menu-panel.settings-panel--pc > .settings-action,
+  .menu-panel.settings-panel--pc > .settings-choice--cascade {
+    display: flex !important;
+    flex: 0 0 100% !important;
+    align-self: stretch !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Remove the old padded button/card appearance from all action rows. */
+  .menu-panel.settings-panel--pc > .settings-action {
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-bottom: 1px solid color-mix(in srgb, var(--menu-border) 25%, transparent) !important;
+    background: transparent !important;
+  }
+  .menu-panel.settings-panel--pc .settings-action__button {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 38px !important;
+    padding: 0 10px 0 12px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--menu-fg) !important;
+    text-align: left !important;
+    font: 14px Arial, sans-serif !important;
+  }
+  .menu-panel.settings-panel--pc .settings-action__button::after {
+    display: inline-flex;
+    flex: 0 0 16px;
+    width: 16px;
+    height: 16px;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    font: 15px/1 Arial, sans-serif;
+    opacity: .9;
+  }
+  /* Keep Font and Tema row width exactly equal to checklist rows. */
+  .menu-panel.settings-panel--pc > .settings-choice--cascade {
+    width: 100% !important;
+    flex-basis: 100% !important;
+  }
+
+
+
+/* Definitive uniform column: actual panel is #menu-panel (not .menu-panel). */
+
+  #menu-panel.settings-panel--pc {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 238px !important;
+    min-width: 238px !important;
+    max-width: 238px !important;
+    box-sizing: border-box !important;
+    padding: 5px !important;
+    gap: 0 !important;
+  }
+
+  #menu-panel.settings-panel--pc > * {
+    display: flex;
+    flex: 0 0 auto !important;
+    align-self: stretch !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    margin: -1px 0 0 !important;
+    border: 1px solid color-mix(in srgb, var(--menu-border) 55%, transparent) !important;
+    border-radius: 0 !important;
+  }
+
+  #menu-panel.settings-panel--pc > :first-child {
+    margin-top: 0 !important;
+  }
+
+  #menu-panel.settings-panel--pc > .settings-toggle,
+  #menu-panel.settings-panel--pc > .settings-choice--cascade {
+    min-height: 38px !important;
+    padding: 0 10px 0 12px !important;
+  }
+
+  #menu-panel.settings-panel--pc > .settings-control {
+    min-height: 42px !important;
+    padding: 0 12px !important;
+  }
+
+  #menu-panel.settings-panel--pc > .settings-action {
+    min-height: 38px !important;
+    padding: 0 !important;
+    border: 1px solid color-mix(in srgb, var(--menu-border) 55%, transparent) !important;
+    background: transparent !important;
+  }
+
+  #menu-panel.settings-panel--pc > .settings-action > .settings-action__button {
+    display: flex !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    min-height: 38px !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    padding: 0 10px 0 12px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    text-align: left !important;
+  }
+
+  #menu-panel.settings-panel--pc > .settings-control input[type="range"] {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+  }
+
+  #menu-panel.settings-panel--pc > .settings-control .settings-control__heading {
+    position: absolute !important;
+    inset: 0 !important;
+    margin: 0 !important;
+    pointer-events: none !important;
+  }
+
+  #menu-panel.settings-panel--pc > .settings-choice--cascade > .settings-choice__trigger {
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    padding: 0 !important;
+  }
+
+
+
+/* Fix: the HTML hidden attribute must always override menu flex layout. */
+
+  #menu-panel[hidden],
+  #menu-panel [hidden] {
+    display: none !important;
+  }
+
+
+
+/* PC: samakan sorot kuning kecoklatan untuk Advanced, Reset, dan Reload.
+   Selector memakai #menu-panel agar mengalahkan aturan background transparan
+   yang juga menggunakan ID dan !important pada layout panel PC. */
+
+  #menu-panel.settings-panel--pc > .settings-action:hover,
+  #menu-panel.settings-panel--pc > .settings-action:focus-within,
+  #menu-panel.settings-panel--pc > .settings-action:hover > .settings-action__button,
+  #menu-panel.settings-panel--pc > .settings-action:focus-within > .settings-action__button {
+    background: color-mix(in srgb, var(--control-accent) 22%, var(--menu-bg)) !important;
+    outline: none !important;
+  }
+
+  #menu-panel.settings-panel--pc > .settings-action,
+  #menu-panel.settings-panel--pc > .settings-action > .settings-action__button {
+    transition: background-color .12s ease;
+  }
+
+  #menu-panel.settings-panel--pc > .settings-action > .settings-action__button {
+    cursor: default;
+  }
+
+
+/* Footer PC: area tersendiri di dasar halaman, dipisahkan garis samar. */
+.frame {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 0;
+}
+.document {
+  flex: 1 0 auto;
+}
+.page-footer {
+  flex: 0 0 auto;
+  align-self: stretch;
+  width: 100%;
+  max-width: 100%;
+  margin-top: auto;
+  padding: 7px 8px 6px;
+  border-top: 1px solid var(--frame-border);
+  background: var(--page-bg);
+  color: var(--page-fg);
+  font: 10px/1.2 Arial, sans-serif;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+}
+
+/* PC: ikon menu tiga titik tanpa lingkaran; sorot hanya saat pointer berada di atasnya. */
+@media (min-width: 701px) {
+  .menu-trigger {
+    width: 40px;
+    height: 40px;
+    padding: 0 0 5px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--menu-fg);
+    box-shadow: none;
+    font: 700 27px/1 Arial, sans-serif;
+    cursor: pointer;
+    transition: background-color .12s ease, color .12s ease, box-shadow .12s ease;
+  }
+
+  .menu-trigger:hover,
+  .menu-trigger:focus-visible {
+    border: 0;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--control-accent) 35%, var(--menu-bg)) !important;
+    color: var(--menu-fg);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--control-accent) 55%, transparent);
+    outline: none;
+  }
+
+  .menu-trigger:active {
+    background: color-mix(in srgb, var(--control-accent) 48%, var(--menu-bg)) !important;
+  }
+}
+
+
+
+
+/* Dialog konten Markdown Bantuan dan Tentang PC. */
+#pc-info-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 100001;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: #0007;
+}
+#pc-info-dialog .pc-info-card {
+  display: flex;
+  flex-direction: column;
+  width: min(680px, 100%);
+  max-height: min(80vh, 760px);
+  overflow: hidden;
+  border: 1px solid var(--menu-border);
+  border-radius: 8px;
+  background: var(--menu-bg);
+  color: var(--menu-fg);
+  box-shadow: 0 8px 28px #0004;
+}
+#pc-info-dialog header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--menu-border);
+}
+#pc-info-dialog .pc-info-close {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: 24px/1 Arial, sans-serif;
+  cursor: pointer;
+}
+#pc-info-dialog .pc-info-close:hover { background: color-mix(in srgb, var(--control-accent) 22%, var(--menu-bg)); }
+#pc-info-dialog .pc-info-content {
+  padding: 12px 18px 20px;
+  overflow: auto;
+  font: 14px/1.65 Arial, sans-serif;
+}
+#pc-info-dialog .pc-info-content h1,
+#pc-info-dialog .pc-info-content h2,
+#pc-info-dialog .pc-info-content h3 { margin: 12px 0 7px; line-height: 1.3; }
+#pc-info-dialog .pc-info-content p { margin: 7px 0; }
+#pc-info-dialog .pc-info-content ul,
+#pc-info-dialog .pc-info-content ol { padding-left: 24px; }
+#pc-info-dialog .pc-info-content a { color: var(--control-accent); }
+#pc-info-dialog .pc-info-content code { padding: 1px 4px; border-radius: 3px; background: color-mix(in srgb, var(--menu-fg) 10%, var(--menu-bg)); }
+
+
+/* PC: submenu dapat dibuka dengan klik, bukan hanya hover. */
+#menu-panel.settings-panel--pc .settings-choice--cascade.is-expanded > .settings-choice__submenu {
+  display: block !important;
+}
+#menu-panel.settings-panel--pc .settings-choice--cascade.is-expanded {
+  z-index: 45;
+}
+
+
+/* PC: submenu kembali keluar di sisi kanan; jangan dipotong oleh panel utama. */
+/* Keep Menu: hanya submenu yang terakhir disorot boleh terlihat.
+   Menonaktifkan efek hover/focus pada submenu lain yang masih tertinggal. */
+#menu-panel.settings-panel--pc.keep-menu-active .settings-choice--cascade:not(.is-expanded) > .settings-choice__submenu {
+  display: none !important;
+}
+#menu-panel.settings-panel--pc.keep-menu-active .settings-choice--cascade.is-expanded > .settings-choice__submenu {
+  display: block !important;
+}
+
+@media (min-width: 701px) {
+  #menu-panel.settings-panel--pc {
+    overflow: visible !important;
+    overflow-y: visible !important;
+  }
+
+  #menu-panel.settings-panel--pc .settings-choice--cascade {
+    position: relative;
+  }
+
+  #menu-panel.settings-panel--pc .settings-choice__submenu {
+    position: absolute !important;
+    top: -1px !important;
+    left: 100% !important;
+    right: auto !important;
+    display: none;
+    z-index: 1004;
+  }
+
+  /* Submenu PC memakai sel grid utuh tanpa jarak, seragam dengan menu induk. */
+  #menu-panel.settings-panel--pc .settings-choice__submenu {
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  #menu-panel.settings-panel--pc .settings-choice__submenu > .settings-choice__item {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    min-height: 38px !important;
+    margin: -1px 0 0 !important;
+    padding: 5px 32px 5px 12px !important;
+    border: 1px solid color-mix(in srgb, var(--menu-border) 55%, transparent) !important;
+    border-radius: 0 !important;
+    box-sizing: border-box !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  #menu-panel.settings-panel--pc .settings-choice__submenu > .settings-choice__item:first-child {
+    margin-top: 0 !important;
+  }
+
+  #menu-panel.settings-panel--pc .settings-choice__submenu > .settings-toggle,
+  #menu-panel.settings-panel--pc .settings-choice__submenu > .settings-control,
+  #menu-panel.settings-panel--pc .settings-choice__submenu > .settings-action {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: -1px 0 0 !important;
+    border: 1px solid color-mix(in srgb, var(--menu-border) 55%, transparent) !important;
+    border-radius: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  #menu-panel.settings-panel--pc .settings-choice__submenu > :first-child {
+    margin-top: 0 !important;
+  }
+
+  #menu-panel.settings-panel--pc .settings-choice--cascade:hover > .settings-choice__submenu,
+  #menu-panel.settings-panel--pc .settings-choice--cascade:focus-within > .settings-choice__submenu {
+    display: block !important;
+  }
+}
+
+/* Advanced PC: tinggi setiap item submenu mengikuti tinggi item induk. */
+@media (min-width: 701px) {
+  #menu-panel.settings-panel--pc .settings-advanced-submenu > .settings-control {
+    min-height: 42px !important;
+    height: 42px !important;
+    padding: 0 12px !important;
+    box-sizing: border-box !important;
+  }
+
+  #menu-panel.settings-panel--pc .settings-advanced-submenu > .settings-control input[type="range"] {
+    height: 42px !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  #menu-panel.settings-panel--pc .settings-advanced-submenu > .settings-action {
+    min-height: 38px !important;
+    height: 38px !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  #menu-panel.settings-panel--pc .settings-advanced-submenu > .settings-action > .settings-action__button {
+    min-height: 38px !important;
+    height: 38px !important;
+    padding: 0 10px 0 12px !important;
+    box-sizing: border-box !important;
+  }
+}
+
+/* PC Advanced: aksi di submenu memakai sorot dan kursor yang sama dengan aksi menu utama. */
+#menu-panel.settings-panel--pc .settings-advanced-submenu > .settings-action:hover,
+#menu-panel.settings-panel--pc .settings-advanced-submenu > .settings-action:focus-within,
+#menu-panel.settings-panel--pc .settings-advanced-submenu > .settings-action:hover > .settings-action__button,
+#menu-panel.settings-panel--pc .settings-advanced-submenu > .settings-action:focus-within > .settings-action__button {
+  background: color-mix(in srgb, var(--control-accent) 22%, var(--menu-bg)) !important;
+  outline: none !important;
+}
+
+#menu-panel.settings-panel--pc .settings-advanced-submenu > .settings-action,
+#menu-panel.settings-panel--pc .settings-advanced-submenu > .settings-action > .settings-action__button {
+  transition: background-color .12s ease;
+}
+
+#menu-panel.settings-panel--pc .settings-advanced-submenu > .settings-action > .settings-action__button {
+  cursor: pointer !important;
+}
+
+/* PC: ikon submenu memakai sel kontrol 16×16 seperti Android.
+   Sudut kanan kotak menjadi penunjuk ke kanan melalui dua sisi diagonal. */
+#menu-panel.settings-panel--pc .settings-choice__trigger::after {
+  content: "" !important;
+  display: inline-block !important;
+  flex: 0 0 7px !important;
+  width: 7px !important;
+  height: 7px !important;
+  margin: 0 5px 0 4px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-right: 1.5px solid var(--menu-fg) !important;
+  border-bottom: 1.5px solid var(--menu-fg) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: rotate(-45deg) !important;
+  box-sizing: border-box !important;
+  opacity: 1 !important;
+}
+
+
+/* Header PC mengikuti pola header Setting Android. */
+#menu-panel.settings-panel--pc > .pc-menu-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 38px;
+  align-items: center;
+  min-height: 42px;
+  margin: 0 0 5px;
+  border-bottom: 1px solid var(--menu-border);
+  color: var(--menu-fg);
+  box-sizing: border-box;
+}
+#menu-panel.settings-panel--pc .pc-menu-header__text {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding: 0 10px 0 12px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: 700 14px/1 Arial, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+#menu-panel.settings-panel--pc .pc-menu-header__text:hover,
+#menu-panel.settings-panel--pc .pc-menu-header__text:focus-visible {
+  background: color-mix(in srgb, var(--control-accent) 14%, var(--menu-bg));
+  outline: none;
+}
+#menu-panel.settings-panel--pc .pc-menu-pin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid color-mix(in srgb, var(--menu-border) 58%, transparent);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+#menu-panel.settings-panel--pc .pc-menu-pin svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform .15s ease;
+}
+#menu-panel.settings-panel--pc .pc-menu-pin[data-pinned="true"] svg {
+  fill: currentColor;
+}
+#menu-panel.settings-panel--pc .pc-menu-pin[data-pinned="false"] svg {
+  transform: rotate(35deg);
+  opacity: .72;
+}
+#menu-panel.settings-panel--pc .pc-menu-pin:focus-visible {
+  outline: 1px solid var(--control-accent);
+  outline-offset: -2px;
+}

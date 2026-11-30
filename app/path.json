@@ -1,0 +1,85 @@
+{
+  "entry": {
+    "index": "index.html",
+    "android": "app/android/an.html",
+    "pc": "app/pc/pc.html"
+  },
+  "scripts": {
+    "android": "app/android/an.js",
+    "pc": "app/pc/pc.js",
+    "reload": "app/shared/reload.js",
+    "serviceWorker": "worker.js",
+    "androidMenu": "app/android/menu/menu-an.js",
+    "naskahCache": "app/shared/naskah-cache.js",
+    "androidInstall": "app/android/menu/install.js",
+    "pcSettings": "app/pc/rules.js",
+    "androidSettings": "app/android/rules.js",
+    "androidView": "app/shared/android-view.js",
+    "pcMenu": "app/pc/menu-pc.js",
+    "settingsCore": "app/shared/settings-core.js",
+    "menuCore": "app/shared/menu-core.js",
+    "documentCore": "app/shared/document-core.js",
+    "loadError": "app/shared/load-error.js"
+  },
+  "styles": {
+    "android": "app/android/an.css",
+    "pc": "app/pc/pc.css",
+    "pcMenu": "app/pc/menu-pc.css",
+    "androidMenu": "app/android/menu/menu-an.css",
+    "androidView": "app/shared/android-view.css"
+  },
+  "manifest": "app/manifest.webmanifest",
+  "data": {
+    "naskah": "app/aset/naskah.json",
+    "settings": "app/rules.json",
+    "help": "app/bantuan.md",
+    "about": "app/tentang.md",
+    "reload": "app/reload/reload.json"
+  },
+  "assets": {
+    "logo": "app/aset/logo.png",
+    "portrait": "app/aset/hasyim-asyari.png",
+    "basmalah": "app/aset/basmalah.png",
+    "fonts": "app/aset/font/"
+  },
+  "serviceWorker": {
+    "precache": {
+      "include": [
+        "app/",
+        "index.html"
+      ],
+      "exclude": [
+        "lokal/"
+      ]
+    },
+    "reload": {
+      "manifest": "__istighosah_cache__/manifest.json",
+      "include": [
+        "index.html",
+        "app/"
+      ]
+    }
+  },
+  "development": {
+    "root": ".",
+    "watch": [
+      "index.html",
+      "app/**/*",
+      "worker.js"
+    ],
+    "server": {
+      "host": "0.0.0.0",
+      "port": 8000
+    },
+    "browserSync": {
+      "port": 3000,
+      "open": 0,
+      "notify": 0,
+      "ui": 0
+    }
+  },
+  "platform": "auto",
+  "recovery": {
+    "manual": 0
+  }
+}
