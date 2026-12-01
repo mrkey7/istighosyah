@@ -227,11 +227,12 @@ html:not([data-theme="gelap"]) .heading-logo {
   border-top: 1px solid var(--frame-border);
   background: var(--page-bg);
   color: var(--page-fg);
-  font: 10px/1.2 Arial, sans-serif;
+  font: 8px/1.2 Arial, sans-serif;
   text-align: center;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: clip;
+	opacity: 0.6;
 }
 
 /* Ikon menu tetap berada di baris Basmalah dan mengikuti alur dokumen. */
@@ -241,6 +242,7 @@ html:not([data-theme="gelap"]) .heading-logo {
   justify-content: center;
   gap: 10px;
   position: relative;
+	opacity: 0.8;
 }
 
 
