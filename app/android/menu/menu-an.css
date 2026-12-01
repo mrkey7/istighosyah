@@ -310,7 +310,9 @@
     height: 42px;
   }
 }
+/* Kedua panel slider memakai lebar portrait yang sama saat landscape. */
 @media screen and (orientation: landscape) {
+  body .android-font-focus:not([hidden]),
   body .android-spacing-focus:not([hidden]) {
     left: 50% !important;
     right: auto !important;
