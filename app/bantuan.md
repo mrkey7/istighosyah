@@ -1,11 +1,3 @@
-# Bantuan Penggunaan
-
-Panduan ini menjelaskan fungsi menu dan pengaturan aplikasi Istighosah pada PC dan Android. Sebagian pengaturan tersedia di kedua perangkat, sedangkan beberapa fitur mengikuti cara penggunaan masing-masing platform.
-
-## Halaman utama
-
-Halaman utama menampilkan naskah Istighosah. Bagian atas memuat judul, keterangan, dan identitas visual; bagian utama menampilkan teks bacaan.
-
 ## Pengaturan tampilan
 
 Pengaturan berikut tersedia pada PC dan Android.
@@ -35,17 +27,13 @@ Memilih jenis huruf untuk teks Arab. Pilihan yang tersedia:
 - **Noto Sans**
 - **Traditional**
 
-Pada PC, arahkan kursor atau klik **Font** untuk menampilkan pilihan. Pada Android, ketuk **Font** untuk membuka atau menutup daftar pilihan di dalam menu.
-
 ### Tema
 
 Memilih skema warna halaman:
 
-- **Klasik** — tampilan bernuansa hangat.
-- **Terang** — tampilan terang.
-- **Gelap** — tampilan gelap.
-
-Pada PC, pilihan tema tersedia melalui submenu **Tema**. Pada Android, ketuk **Tema** untuk membuka atau menutup pilihan tema.
+- **Klasik** 
+- **Terang** 
+- **Gelap** 
 
 ### Ukuran Font
 
@@ -144,12 +132,5 @@ Mengatur skala tampilan menu. Ketuk **Ukuran Menu** untuk membuka atau menutup p
 
 Memulai proses pemasangan aplikasi jika browser menyediakan dukungan instalasi. Pilihan ini disembunyikan jika aplikasi sudah terpasang. Jika prompt instalasi tidak tersedia, ikuti petunjuk untuk memasang aplikasi melalui menu browser.
 
-## Penyimpanan pengaturan
-
-Pengaturan tampilan, pin menu, dan pintasan disimpan secara lokal pada browser atau perangkat yang digunakan. Pengaturan tidak otomatis berpindah ke browser atau perangkat lain.
-
-Pengaturan **Gesture** dan **Ukuran Menu** Android juga disimpan secara lokal pada perangkat. Jika menggunakan mode privat/incognito atau menghapus data situs, pengaturan yang tersimpan mungkin tidak tersedia.
-
----
 
 *Nama dan susunan menu dapat berubah mengikuti pembaruan aplikasi.*

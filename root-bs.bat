@@ -1,1 +1,0 @@
-@call "lokal\bs.bat"
