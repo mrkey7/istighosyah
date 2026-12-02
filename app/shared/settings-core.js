@@ -708,6 +708,7 @@
     }
     const originalTexts = [...readings.querySelectorAll('.reading-content')].map(el => el.textContent);
     const renderCacheKey = () => JSON.stringify({
+      renderer: 3,
       revision: window.IstighosahNaskahCache?.getSourceRevision?.() || '',
       width: readings.clientWidth,
       ratio: window.devicePixelRatio || 1,

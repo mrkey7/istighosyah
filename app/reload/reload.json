@@ -2,7 +2,6 @@
   "reloadDataDetailed": 1,
   "popupInfo": "Menghubungi GitHub untuk memeriksa dan memperbarui cache aplikasi. Koneksi internet digunakan saat Reload Data dijalankan.",
   "skipFolders": [
-    "app/aset/",
     "lokal/"
   ],
   "skipExtensions": [

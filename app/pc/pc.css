@@ -179,7 +179,8 @@ body { background: var(--page-bg); color: var(--page-fg); }
 .reading-repeat {
   display: inline;
   white-space: nowrap;
-  margin-inline-start: 0.50em;
+  margin-inline-start: 0;
+  margin-right: 0.50em;
   font-size: .72em;
 }
 
@@ -216,4 +217,16 @@ html:not([data-theme="gelap"]) .heading-logo {
   .readings { margin-top: 10px; }
   .reading-text { margin-bottom: 20px; font-size: clamp(1.2rem, 5.1vw, 1.6rem); line-height: normal; }
   .reading-asma { margin-bottom: 25px; }
+}
+
+/* Simbol pengali: gunakan bentuk dan ukuran Latin yang konsisten di semua perangkat. */
+.reading-repeat__multiplier {
+  display: inline-block;
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: Arial, sans-serif;
+  font-size: 0.463em;
+  font-weight: 400;
+  line-height: 1;
+  vertical-align: 0.08em;
 }

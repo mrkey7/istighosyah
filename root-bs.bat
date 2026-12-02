@@ -1,1 +1,1 @@
-@call "lokal\bs-new.bat"
+@call "lokal\bs.bat"

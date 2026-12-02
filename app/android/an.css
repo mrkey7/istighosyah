@@ -184,7 +184,8 @@ body { background: var(--page-bg); color: var(--page-fg); }
 .reading-repeat {
   display: inline;
   white-space: nowrap;
-  margin-inline-start: 0.50em;
+  margin-inline-start: 0;
+  margin-right: 0.50em;
   font-size: .72em;
 }
 
@@ -227,7 +228,7 @@ html:not([data-theme="gelap"]) .heading-logo {
   border-top: 1px solid var(--frame-border);
   background: var(--page-bg);
   color: var(--page-fg);
-  font: 8px/1.2 Arial, sans-serif;
+  font: 10px/1.2 Arial, sans-serif;
   text-align: center;
   white-space: nowrap;
   overflow: hidden;
@@ -242,7 +243,6 @@ html:not([data-theme="gelap"]) .heading-logo {
   justify-content: center;
   gap: 10px;
   position: relative;
-	opacity: 0.8;
 }
 
 
@@ -255,4 +255,34 @@ html, body {
 @keyframes android-settings-page-in {
   from { opacity: 0; transform: translateX(10px); }
   to { opacity: 1; transform: translateX(0); }
+}
+
+/* Simbol pengali: gunakan bentuk dan ukuran Latin yang konsisten di semua perangkat. */
+.reading-repeat__multiplier {
+  display: inline-block;
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: Arial, sans-serif;
+  font-size: 0.78em;
+  font-weight: 400;
+  line-height: 1;
+  vertical-align: 0.08em;
+}
+
+/* Android: ukuran x ditargetkan 25% dari ukuran naskah utama.
+   .reading-repeat berukuran 72% dari naskah, maka 0.347em x 0.72em ≈ 25%. */
+.reading-text .reading-repeat .reading-repeat__multiplier {
+  font-size: 0.463em !important;
+  font-family: Arial, sans-serif !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  -webkit-text-stroke: 0 !important;
+  text-shadow: none !important;
+  line-height: 1 !important;
+}
+
+/* Urutan tanda pengulangan harus tetap kiri-ke-kanan di dalam naskah RTL. */
+.reading-repeat {
+  direction: ltr;
+  unicode-bidi: isolate;
 }

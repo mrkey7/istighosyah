@@ -9,6 +9,9 @@ self.addEventListener('message', event => {
   event.waitUntil((async () => {
     let stagingName = '';
     let activated = false;
+    let pointerSwitched = false;
+    let previousPointerValue = null;
+    let previousName = '';
     const controller = new AbortController();
     const reloadTimeout = setTimeout(() => controller.abort(), 170000);
 
@@ -16,7 +19,13 @@ self.addEventListener('message', event => {
       const pathConfig = await getPathConfig();
       RELOAD_MANIFEST_URL = new URL(pathConfig.serviceWorker.reload.manifest,self.registration.scope).href;
       const files = await getPrecacheFiles(controller.signal);
-      const previousName = await getActiveCacheName();
+      // Simpan kondisi pointer asli agar transaksi dapat di-rollback
+      // persis seperti sebelum Reload Data, termasuk jika pointer awal invalid.
+      const metaCache = await caches.open(META_CACHE);
+      const previousPointer = await metaCache.match(ACTIVE_CACHE_KEY);
+      previousPointerValue = previousPointer ? (await previousPointer.text()).trim() : null;
+
+      previousName = await getActiveCacheName();
       const cacheKeys = await caches.keys();
       const hasPrevious = cacheKeys.includes(previousName);
       const previous = hasPrevious ? await caches.open(previousName) : null;
@@ -152,6 +161,7 @@ self.addEventListener('message', event => {
       // Alihkan pointer cache aktif, lalu verifikasi kembali melalui jalur
       // pembacaan yang sama dengan fetch handler.
       await setActiveCacheName(stagingName);
+      pointerSwitched = true;
       const confirmedName = await getActiveCacheName();
       if (confirmedName !== stagingName) {
         throw new Error('Cache aktif tidak berpindah ke hasil Reload Data.');
@@ -183,9 +193,37 @@ self.addEventListener('message', event => {
       });
     } catch (error) {
       clearTimeout(reloadTimeout);
-      if (stagingName && !activated) await caches.delete(stagingName);
+
+      // Jika pointer sudah dipindahkan, kembalikan ke kondisi sebelumnya
+      // sebelum menghapus staging. Jangan pernah menghapus cache yang masih
+      // ditunjuk sebagai cache aktif.
+      if (pointerSwitched && !activated) {
+        try {
+          const metaCache = await caches.open(META_CACHE);
+          const keys = await caches.keys();
+
+          if (previousPointerValue && keys.includes(previousPointerValue)) {
+            await setActiveCacheName(previousPointerValue);
+          } else {
+            await metaCache.delete(ACTIVE_CACHE_KEY);
+          }
+        } catch (rollbackError) {
+          console.error('Rollback pointer cache gagal:', rollbackError);
+        }
+      }
+
+      if (stagingName && !activated) {
+        try {
+          const activeName = await getActiveCacheName();
+          if (activeName !== stagingName) await caches.delete(stagingName);
+          else console.error('Cache staging dipertahankan karena masih menjadi cache aktif.');
+        } catch (cleanupError) {
+          console.error('Pembersihan cache staging gagal:', cleanupError);
+        }
+      }
+
       console.error('Reload Data gagal:', error);
-      port?.postMessage({ ok: false, message: 'Reload Data gagal. Cache lama tetap digunakan.' });
+      port?.postMessage({ ok: false, message: 'Reload Data gagal. Cache sebelumnya dipertahankan jika masih tersedia.' });
     }
   })());
 });

@@ -164,7 +164,11 @@
 
     if (reading.repeat !== undefined && reading.repeat !== null && reading.repeat !== '') {
       const repeat = toArabicDigits(reading.repeat);
-      addText(line, 'span', 'reading-repeat', `(${repeat}ₓ)`);
+      const repeatElement = addText(line, 'span', 'reading-repeat');
+      repeatElement.dir = 'ltr';
+      addText(repeatElement, 'span', 'reading-repeat__number', `(${repeat}`);
+      addText(repeatElement, 'span', 'reading-repeat__multiplier', 'x');
+      addText(repeatElement, 'span', 'reading-repeat__close', ')');
     }
   }
   registerOfflineCache();

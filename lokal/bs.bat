@@ -12,8 +12,8 @@ cd /d "%~dp0.."
 start "" npm --prefix "%~dp0browsersync" run dev -- --host %_ip% ^
 --no-open --no-notify --no-ui --no-ghost-mode
 if defined BukadiPC (
-	timeout /t 1 /nobreak >nul
-	start "" chrome --incognito http://localhost:%_port%
+	timeout /t 2 /nobreak >nul
+	start "" chrome http://localhost:%_port%
 )
 exit /b
 
