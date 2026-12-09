@@ -551,7 +551,7 @@
         });
       }
       dialog.querySelector(".android-info-title").textContent = item.label || item.id;
-      window.IstighosahMenuCore.renderMarkdown(markdown, dialog.querySelector(".android-info-content"));
+      await window.IstighosahMenuCore.renderMarkdown(markdown, dialog.querySelector(".android-info-content"));
       dialog.hidden = false;
     } catch (error) {
       console.error(error);

@@ -508,3 +508,44 @@
 .android-info-content ul,
 .android-info-content ol { padding-left: 1.5em; }
 .android-info-content a { color: var(--control-accent); }
+
+
+/* Markdown code block and Mermaid diagram in Android information dialog. */
+.android-info-content .markdown-code {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 10px 12px;
+  border: 1px solid var(--menu-border);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--menu-fg) 5%, var(--menu-bg));
+  color: inherit;
+  font: 13px/1.5 Consolas, "Courier New", monospace;
+  white-space: pre;
+}
+.android-info-content .markdown-mermaid,
+.android-info-content .markdown-mermaid-loading {
+  max-width: 100%;
+  margin: 14px 0;
+  overflow-x: auto;
+  text-align: center;
+}
+.android-info-content .markdown-mermaid svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+.android-info-content .markdown-mermaid-error {
+  color: #a33;
+  font-size: .9em;
+}
+
+/* Mermaid: reset paragraf label agar teks berada tepat di tengah node. */
+.android-info-content .markdown-mermaid .nodeLabel p,
+.android-info-content .markdown-mermaid .label p {
+  margin: 0 !important;
+  line-height: 1.2;
+}
+.android-info-content .markdown-mermaid .nodeLabel {
+  text-align: center;
+}

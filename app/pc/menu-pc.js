@@ -229,7 +229,7 @@
         });
       }
       overlay.querySelector('.pc-info-title').textContent = item.label || 'Informasi';
-      window.IstighosahMenuCore.renderMarkdown(markdown, overlay.querySelector('.pc-info-content'));
+      await window.IstighosahMenuCore.renderMarkdown(markdown, overlay.querySelector('.pc-info-content'));
     } catch (error) {
       console.error(error);
       window.alert(error.message || 'Informasi gagal dimuat.');
