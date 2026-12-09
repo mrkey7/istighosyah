@@ -1,1 +1,0 @@
-@"lokal\bs-new.bat"
