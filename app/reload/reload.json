@@ -1,0 +1,15 @@
+{
+  "reloadDataDetailed": 1,
+  "popupInfo": "Menghubungi GitHub untuk memeriksa dan memperbarui cache aplikasi. Koneksi internet digunakan saat Reload Data dijalankan.",
+  "skipFolders": [
+    "lokal/"
+  ],
+  "skipExtensions": [
+    ".txt",
+    ".lnk"
+  ],
+  "infoFiles": [
+    "app/bantuan.md",
+    "app/tentang.md"
+  ]
+}
