@@ -1,5 +1,5 @@
 // Update marker: recover missing cache entries from network
-const CACHE_NAME = 'istighosah-static-v25';
+const CACHE_NAME = 'istighosah-static-v27';
 const CACHE_PREFIX = 'istighosah-static-';
 const META_CACHE = 'istighosah-cache-meta-v1';
 const ACTIVE_CACHE_KEY = new URL('__istighosah_cache__/active', self.registration?.scope || self.location.href).href;
@@ -20,40 +20,16 @@ async function getPathConfig() {
 }
 
 async function getRepositoryTreeUrl(signal) {
-  const scope = new URL(self.registration.scope);
-  const host = scope.hostname.toLowerCase();
+  const config = await getPathConfig();
+  const repository = config.repository || {};
+  const { owner, name, branch } = repository;
 
-  // GitHub API hanya dipakai pada GitHub Pages. Server lokal tidak memakai
-  // endpoint repository sehingga konfigurasi pengembangan tetap mandiri.
-  if (!host.endsWith('.github.io')) {
-    throw new Error('Pembaruan repository hanya tersedia melalui GitHub Pages.');
+  if (!owner || !name || !branch) {
+    throw new Error('Konfigurasi repository (owner, name, branch) belum lengkap di path.json.');
   }
 
-  const owner = host.slice(0, -'.github.io'.length);
-  const repo = scope.pathname.split('/').filter(Boolean)[0];
-  if (!owner || !repo) {
-    throw new Error('Identitas owner/repository GitHub Pages tidak dapat dibaca dari URL aplikasi.');
-  }
-
-  // Endpoint /pages dapat mengembalikan 404 meskipun situs Pages aktif,
-  // khususnya ketika deployment menggunakan GitHub Actions. Metadata repo
-  // tetap menyediakan default_branch yang dapat dipakai untuk membaca Git Tree.
-  const repositoryUrl = `https://api.github.com/repos/${owner}/${repo}`;
-  const repositoryResponse = await fetch(repositoryUrl, {
-    cache: 'no-store',
-    signal
-  });
-  if (!repositoryResponse.ok) {
-    throw new Error(`Metadata repository gagal dimuat (${repositoryResponse.status}).`);
-  }
-
-  const repository = await repositoryResponse.json();
-  const branch = repository.default_branch;
-  if (!branch) {
-    throw new Error('Default branch repository tidak ditemukan.');
-  }
-
-  return `https://api.github.com/repos/${owner}/${repo}/git/trees/${encodeURIComponent(branch)}?recursive=1`;
+  const encodedBranch = encodeURIComponent(branch);
+  return `https://api.github.com/repos/${owner}/${name}/git/trees/${encodedBranch}?recursive=1`;
 }
 
 async function getPrecacheFiles(signal) {

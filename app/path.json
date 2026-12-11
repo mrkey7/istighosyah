@@ -81,5 +81,10 @@
   "platform": "auto",
   "recovery": {
     "manual": 0
+  },
+  "repository": {
+    "owner": "mrkey7",
+    "name": "istighosyah",
+    "branch": "add-md-mmd"
   }
 }
