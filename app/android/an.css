@@ -286,3 +286,30 @@ html, body {
   direction: ltr;
   unicode-bidi: isolate;
 }
+
+ 
+/* Tautan repositori GitHub pada footer. */
+.page-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+.footer-github {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  opacity: .72;
+}
+.footer-github:hover,
+.footer-github:focus-visible { opacity: 1; }
+.footer-github img {
+  display: block;
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
